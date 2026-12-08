@@ -1,0 +1,65 @@
+[
+  {
+    "sku": "WDG-001",
+    "unit_cost": 185.0,
+    "quantity_on_hand": 120,
+    "lead_time_days": 7,
+    "supplier": "Apex Components"
+  },
+  {
+    "sku": "BRG-102",
+    "unit_cost": 240.0,
+    "quantity_on_hand": 40,
+    "lead_time_days": 10,
+    "supplier": "Northwind Bearings"
+  },
+  {
+    "sku": "GSK-203",
+    "unit_cost": 95.0,
+    "quantity_on_hand": 180,
+    "lead_time_days": 5,
+    "supplier": "Sealtech Industrial"
+  },
+  {
+    "sku": "MTR-304",
+    "unit_cost": 1450.0,
+    "quantity_on_hand": 50,
+    "lead_time_days": 21,
+    "supplier": "Voltura Motors"
+  },
+  {
+    "sku": "FLT-405",
+    "unit_cost": 62.0,
+    "quantity_on_hand": 300,
+    "lead_time_days": 4,
+    "supplier": "ClearFlow Filters"
+  },
+  {
+    "sku": "VLV-506",
+    "unit_cost": 380.0,
+    "quantity_on_hand": 30,
+    "lead_time_days": 14,
+    "supplier": "Hydra Valve Co."
+  },
+  {
+    "sku": "PSU-501",
+    "unit_cost": 18.99,
+    "quantity_on_hand": 420,
+    "lead_time_days": 6,
+    "supplier": "Apex Components"
+  },
+  {
+    "sku": "SNR-420",
+    "unit_cost": 410.0,
+    "quantity_on_hand": 60,
+    "lead_time_days": 12,
+    "supplier": "SenseWorks"
+  },
+  {
+    "sku": "CTL-330",
+    "unit_cost": 1900.0,
+    "quantity_on_hand": 20,
+    "lead_time_days": 18,
+    "supplier": "Voltura Motors"
+  }
+]
