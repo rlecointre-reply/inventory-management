@@ -75,6 +75,48 @@
         </div>
       </div>
     </div>
+
+    <div class="card submitted-section">
+      <div class="card-header">
+        <h3 class="card-title">{{ t('restocking.submitted.title') }} ({{ restockOrders.length }})</h3>
+      </div>
+      <div v-if="restockError" class="error">{{ restockError }}</div>
+      <div v-else-if="!restockOrders.length" class="loading">{{ t('restocking.submitted.empty') }}</div>
+      <div v-else class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>{{ t('restocking.submitted.orderNumber') }}</th>
+              <th>{{ t('restocking.submitted.submittedDate') }}</th>
+              <th>{{ t('restocking.submitted.items') }}</th>
+              <th>{{ t('restocking.submitted.totalCost') }}</th>
+              <th>{{ t('restocking.submitted.status') }}</th>
+              <th>{{ t('restocking.submitted.leadTime') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="ro in restockOrders" :key="ro.id">
+              <td><strong>{{ ro.order_number }}</strong></td>
+              <td>{{ formatDate(ro.submitted_date) }}</td>
+              <td>
+                <div v-for="line in ro.items.slice(0, 3)" :key="line.sku" class="restock-line">
+                  {{ line.item_name }} x {{ line.quantity.toLocaleString() }}
+                </div>
+                <div v-if="ro.items.length > 3" class="restock-line more">
+                  {{ t('restocking.submitted.more', { count: ro.items.length - 3 }) }}
+                </div>
+              </td>
+              <td><strong>{{ formatMoney(ro.total_cost) }}</strong></td>
+              <td><span class="badge info">{{ ro.status }}</span></td>
+              <td>
+                <div class="lead-time">{{ t('restocking.submitted.days', { count: ro.lead_time_days }) }}</div>
+                <div class="lead-time-date">{{ t('restocking.submitted.expected', { date: formatDate(ro.expected_delivery) }) }}</div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -83,6 +125,7 @@ import { ref, onMounted, watch, computed } from 'vue'
 import { api } from '../api'
 import { useFilters } from '../composables/useFilters'
 import { useI18n } from '../composables/useI18n'
+import { formatCurrency } from '../utils/currency'
 
 export default {
   name: 'Orders',
@@ -95,6 +138,19 @@ export default {
     const loading = ref(true)
     const error = ref(null)
     const orders = ref([])
+    // Submitted restock orders (separate from the customer orders table; not affected by filters)
+    const restockOrders = ref([])
+    const restockError = ref(null)
+    const formatMoney = (amount) => formatCurrency(amount, currentCurrency.value)
+
+    const loadRestockOrders = async () => {
+      try {
+        restockOrders.value = await api.getRestockOrders()
+      } catch (err) {
+        console.error('Failed to load restock orders:', err)
+        restockError.value = t('restocking.submitted.loadError')
+      }
+    }
 
     // Use shared filters
     const {
@@ -153,7 +209,10 @@ export default {
       })
     }
 
-    onMounted(loadOrders)
+    onMounted(() => {
+      loadOrders()
+      loadRestockOrders()
+    })
 
     return {
       t,
@@ -163,6 +222,9 @@ export default {
       getOrdersByStatus,
       getOrderStatusClass,
       formatDate,
+      restockOrders,
+      restockError,
+      formatMoney,
       currencySymbol,
       translateProductName,
       translateCustomerName
@@ -274,6 +336,31 @@ export default {
 
 .item-meta {
   font-size: 0.813rem;
+  color: #64748b;
+}
+
+/* Submitted restock orders */
+.submitted-section {
+  margin-top: 1.25rem;
+}
+
+.restock-line {
+  font-size: 0.813rem;
+  color: #334155;
+}
+
+.restock-line.more {
+  color: #64748b;
+}
+
+.lead-time {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.lead-time-date {
+  font-size: 0.75rem;
   color: #64748b;
 }
 </style>
